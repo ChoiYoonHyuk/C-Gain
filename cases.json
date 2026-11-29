@@ -1,0 +1,77 @@
+{
+  "alpha": 0.05,
+  "candidate_order": ["all", "rank_advantage", "top_quartile", "confidence_tree", "graph_tree", "mix_25", "mix_50", "mix_75", "context_all", "context_disagreements"],
+  "cases": [
+    {
+      "graph": "Texas",
+      "split": 2,
+      "classes": 5,
+      "target_size": 38,
+      "design_size": 9,
+      "verification_cap": 9,
+      "design_gains": [5, 1, 0, 5, 5, 2, 4, 5, -2, 1],
+      "design_switches": [5, 1, 0, 5, 5, 2, 4, 5, 5, 2],
+      "verified_counts": {
+        "wins": 7,
+        "losses": 0,
+        "neutral": 2
+      },
+      "target_switches": 19,
+      "source": "reviewer5/newgraphs/texas.json",
+      "source_sha256": "68ea74a40fee2b563201908f56440a7f77f4b636eb34720a8c2857dfc7cbfe2d",
+      "verified_outcomes": [1, 1, 1, 1, 1, 1, 1, 0, 0],
+      "retrospective_target_outcomes": [1, -1, 1, 1, 0, 1, 1, 0, -1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1],
+      "expected": {
+        "proposal": "all",
+        "separate_lower_bound": -1,
+        "candidate_target_gain": 11,
+        "primary_action": "retain",
+        "joint_lower_bound": 2
+      }
+    },
+    {
+      "graph": "Pokec",
+      "split": 0,
+      "classes": 2,
+      "target_size": 326528,
+      "design_size": 81632,
+      "verification_cap": 81632,
+      "design_gains": [-16313, -5296, -1939, 0, 0, -43, -418, -3027, 418, 268],
+      "design_switches": [33279, 17002, 8581, 0, 0, 1503, 4134, 11141, 3510, 2090],
+      "verified_counts": {
+        "wins": 9946,
+        "losses": 7633,
+        "neutral": 0
+      },
+      "target_switches": 14239,
+      "source": "reviewer5/pokec/result.json",
+      "source_sha256": "391c3261fe1fa4dc1501bf669ed9f9cac73d8fd571b303a9d7504ceed646364b",
+      "expected": {
+        "proposal": "context_all",
+        "separate_lower_bound": 1611,
+        "candidate_target_gain": 1989,
+        "primary_action": "context_all"
+      }
+    }
+  ],
+  "group_example": {
+    "graph": "arXiv-Year",
+    "split": 1,
+    "proposal": "top_quartile",
+    "classes": [
+      0,
+      4
+    ],
+    "incoming": 2489,
+    "outgoing": 422,
+    "internal": 221,
+    "target_switches": 2810,
+    "minimum_wins": 620,
+    "maximum_losses": 907,
+    "expected_lower_bound": 78,
+    "actual_group_gain": 446,
+    "actual_overall_gain": -191,
+    "source": "revision2/class_diagnosis.json",
+    "source_sha256": "c906f3821c406ab5d2f1dafa075e3fef4b4cc0e7223b527b1bd069179413c346"
+  }
+}
